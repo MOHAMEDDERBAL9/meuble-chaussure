@@ -1,0 +1,51 @@
+:root{
+  --ink:#262626;        /* texte principal            (avant #22201c) */
+  --sand:#f5f3f1;       /* bandes, total, option choisie (avant #f1e9dc) */
+  --sand-2:#eaddc5;     /*                            (avant #e7d8c2) */
+  --muted:#686c6d;      /* texte secondaire           (avant #655f56) */
+  --line:#dbdbdb;       /* bordures                   (avant #e2dacd) */
+  --bad:#e41414;        /* erreurs                    (avant #b42318) */
+  /* Bouton de commande : noir. Pour remettre le vert : #1c6b47 et #11492f */
+  --go:#262626;
+  --go-edge:#000000;
+  /* Latin + chiffres -> Inter (proche de Suisse Intl), arabe -> IBM Plex Sans Arabic */
+  --font:"Suisse Intl","Inter","IBM Plex Sans Arabic",Helvetica,"Helvetica Neue",Arial,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+body{background:#f5f3f1;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+
+/* bandeau du haut : beige, texte foncé */
+.strip{background:#eaddc5;color:#262626;font-weight:500}
+
+/* titres : poids 500, sans espacement négatif, échelle 33 / 25 */
+.hero h1{font-size:33px;line-height:1.25;font-weight:500;letter-spacing:0}
+.sec h2,.final h2{font-size:25px;line-height:1.3;font-weight:500}
+.form h2,.done h2{font-size:24px;line-height:1.3;font-weight:500}
+.depth .num{font-weight:500;letter-spacing:0}
+.depth .num small{font-weight:500}
+.label,.facts b,.opt b,.faq summary,.sizes th,.swatches li,.quote,.sound{font-weight:500}
+.tag span{font-weight:500}
+
+/* prix et totaux : 600 pour rester lisibles */
+.tag strong,.proof strong,.total .grand strong,.qty output,.sizes td:last-child,.done .id{font-weight:600}
+.total .grand{font-weight:500}
+
+/* textes gris */
+.hero .lead,.sec .txt,.faq details p{color:#484a4c}
+.input::placeholder{color:#a5a7a8}
+.qty button:disabled{color:#dbdbdb}
+.total .grand{border-top-color:#a5a7a8}
+.media{background:#ededed}
+
+/* boutons */
+.btn{font-weight:500}
+/* section finale : fond foncé -> bouton blanc (sinon noir sur noir) */
+.final{background:#1e1e21}
+.final p{color:#dbdbdb}
+.final .btn{background:#ffffff;color:#262626;box-shadow:0 4px 0 #bcc3c7}
+.final .btn:active{box-shadow:0 1px 0 #bcc3c7}
+.final .btn:focus-visible{outline-color:#ffffff}
+
+/* plus de poids 700 : 3 graisses de police au lieu de 4 */
+.tape b,.qty button,.done .ok{font-weight:600}
+
+@media (max-width:359px){.hero h1{font-size:30px}}
