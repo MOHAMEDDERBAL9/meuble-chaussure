@@ -107,16 +107,16 @@ export const LP_A = {
   steps: ["تضغط على الدرج", "الدرج يميل", "الصباط يتحط واقف"],
   reviewsTitle: "واش قالو الزبائن",
   // ?a=solid (SOLID ad): only the top changes
-  solid: { h1: "مصنوعة باش تدوم", lead: "الاختبار الحقيقي، بلا قص." },
+  solid: { h1: "مصنوعة باش تدوم", lead: "MDF متين، مفصلات حديد، ورجلين عاليين." },
 };
 
 // LP-A top video captions [seconds, text] — written for the temporary cut video/m-hero.mp4.
 //   When you drop the real C1 (already subtitled), set this to [] so the text is not shown twice.
 export const M_HERO_CAPTIONS = [
-  [0, "العمق كامل: 11.7 سم"],
-  [4.5, "أقل من 12 سم"],
-  [8, "تدخل ورا الباب"],
-  [10.5, "وتتفتح بالضغط"],
+  [0, "عمقها 11.7 سم برك"],
+  [2, "الأدراج مايلين: الصباط يتحط واقف"],
+  [6, "تتحل بالضغط"],
+  [7.5, "وتدخل ورا الباب"],
 ];
 
 // LP-B "life moment" pages: /l/<slug>/

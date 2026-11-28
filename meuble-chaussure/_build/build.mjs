@@ -518,7 +518,7 @@ function dimsV2() {
 function pageA() {
   const L = K.LP_A;
   const p = {
-    lp: "A", v2: true, preload: asset("/img/hero-poster.webp"),
+    lp: "A", v2: true, preload: pic("m-hero.webp") || asset("/img/hero-poster.webp"),
     title: L.title,
     desc: `خزانة صبابط عمقها ${K.DEPTH_CM} سم: تدخل ورا الباب والباب يتسكّر فوقها. من ${minPrice} DA، الدفع عند الاستلام والتوصيل لـ ${K.WILAYAS_COUNT} ولاية.`,
   };
@@ -535,7 +535,7 @@ function pageA() {
     <h1 id="heroH1">${L.h1}</h1>
     <p class="lead" id="heroLead">${L.lead}</p>
   </div>
-  ${media({ video: v, poster: asset("/img/hero-poster.webp"), alt: "الميترا ورا الباب، والباب يتسكّر فوق الخزانة", tape: true, captions: K.M_HERO_CAPTIONS, eager: true })}
+  ${media({ video: v, poster: pic("m-hero.webp") || asset("/img/hero-poster.webp"), alt: "الميترا تقيس 12 سم، والخزانة ورا الباب", tape: true, captions: K.M_HERO_CAPTIONS, eager: true })}
   <div class="wrap">
     <p class="from-line"><span>من ${da(minPrice)}</span><span>الدفع عند الاستلام</span></p>
     ${btn("اطلب")}
@@ -569,7 +569,7 @@ ${commonV2()}
 function pageC() {
   const L = K.LP_C;
   const p = {
-    lp: "C", v2: true, preload: asset("/img/hero-poster.webp"),
+    lp: "C", v2: true, preload: pic("p-hero.webp") || asset("/img/hero-poster.webp"),
     title: L.title,
     desc: `خزانة صبابط رقيقة: الأدراج مايلين والصباط يتحط واقف، عمقها ${K.DEPTH_CM} سم برك. الدفع عند الاستلام والتوصيل لـ ${K.WILAYAS_COUNT} ولاية.`,
   };
@@ -583,7 +583,7 @@ function pageC() {
     <h1>${L.h1}</h1>
     <p class="lead">${L.lead}</p>
   </div>
-  ${media({ video: v, poster: asset("/img/hero-poster.webp"), alt: "الصبابط مبعثرين في الدخلة، ومن بعد الأدراج يتحلّو", sound: true, eager: true })}
+  ${media({ video: v, poster: pic("p-hero.webp") || asset("/img/hero-poster.webp"), alt: "صبابط في الدخلة؟ الدرج يتحل مايل والصباط يتحط واقف", sound: true, eager: true })}
   <div class="wrap">
     ${btn(L.cta)}
     <p class="under">الدفع عند الاستلام، وما تخلّص والو حتى توصلك.</p>
