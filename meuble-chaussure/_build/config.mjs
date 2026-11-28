@@ -68,6 +68,48 @@ export const SLOTS = {
   // LP-B: video/l-<concept>.mp4 + img/l-<concept>.webp, story: img/story-1.webp … story-3.webp
 };
 
+// v2 creative slots (LP-A, LP-C, LP-B dar). Missing file → the block uses its fallback or stays hidden;
+//   `node _build/build.mjs` prints the list of files still missing.
+export const SLOTS_V2 = {
+  m_solid: "m-solid.mp4",     // LP-A ?a=solid top: the real sturdiness test, uncut (SOLID ad)
+  p_drawer: "p-drawer.webp",  // LP-C mechanism: close-up of a tilted drawer with a shoe standing in it
+  p_before: "p-before.webp",  // LP-C before/after: the SAME entrance, before…
+  p_after: "p-after.webp",    //   …and after (both needed, otherwise the block stays hidden)
+  // LP-B dar: img/l-dar.webp = hero (couple in an empty house, NO product)
+  //           img/l-dar-1.webp, img/l-dar-2.webp = product in a clean entrance
+};
+
+// EDIT: real customer comments only (LP-A proof block). Empty list and no CUSTOMERS clips → block hidden.
+//   { text: "…", name: "Amina", wilaya: "سطيف" }  — copy the words as the customer wrote them.
+export const REVIEWS = [
+];
+
+// LP-C · «فوضى الدخلة» · problem aware · S3 · A1 + A2
+export const LP_C = {
+  title: "الصبابط مبعثرين في الدخلة؟ | خزانة صبابط رقيقة — الدفع عند الاستلام",
+  h1: "الصبابط مبعثرين في الدخلة كل يوم؟",
+  lead: "كل واحد ينحّي صباطو ويخلّيه قدام الباب… والدخلة تولّي فوضى.",
+  cta: "نحب نرتّب الدخلة",
+  problemTitle: "كل يوم نفس الحكاية",
+  problem: ["تتعثر فيهم.", "الضيف يشوفهم أول حاجة.", "والرفوف العادية تاكل البلاصة."],
+  mechTitle: "الأدراج مايلين: الصباط يتحط واقف وياكل بلاصة قليلة",
+  mechDepth: "عمقها 11.7 سم برك",
+  beforeAfterTitle: "نفس الدخلة، قبل وبعد",
+};
+
+// LP-A · «الآلية» · solution / product aware · S4
+export const LP_A = {
+  title: "11.7 سم برك، تدخل ورا الباب | خزانة صبابط — الدفع عند الاستلام",
+  h1: "11.7 سم برك… تدخل ورا الباب",
+  lead: "حطّ المترا وشوف: الباب يتسكّر فوقها.",
+  dimsTitle: "واش يدخل عندي؟",
+  dimsLine: "قيس البلاصة: تحتاج غير 12 سم عمق",
+  steps: ["تضغط على الدرج", "الدرج يميل", "الصباط يتحط واقف"],
+  reviewsTitle: "واش قالو الزبائن",
+  // ?a=solid (SOLID ad): only the top changes
+  solid: { h1: "مصنوعة باش تدوم", lead: "الاختبار الحقيقي، بلا قص." },
+};
+
 // LP-A top video captions [seconds, text] — written for the temporary cut video/m-hero.mp4.
 //   When you drop the real C1 (already subtitled), set this to [] so the text is not shown twice.
 export const M_HERO_CAPTIONS = [
@@ -80,10 +122,17 @@ export const M_HERO_CAPTIONS = [
 // LP-B "life moment" pages: /l/<slug>/
 //   Rules from the table: no «فوضى» / «رتّب», headline never starts with «11.7 سم».
 export const CONCEPTS = {
+  // LP-B «الدار الجديدة» · identity · S5 · A3 — v2 layout (the product is NOT shown on the first screen)
   dar: {
-    title: "دارك الجديدة تبدا من الباب | خزانة صبابط رقيقة",
-    h1: "دارك الجديدة تبدا من الباب.",
-    lead: "أول حاجة يشوفها الضيف كي يدخل هي الدخلة. خزانة صبابط رقيقة تخلّيها نقية من النهار الأول.",
+    v2: true,
+    title: "دخلت لدارك الجديدة؟ | خزانة صبابط رقيقة",
+    h1: "دخلت لدارك الجديدة؟ ابدا من الباب.",
+    lead: "المدخل هو أول حاجة يشوفها الضيف، وأول حاجة تشوفها انت كل ما ترجع.",
+    storyTitle: "أول أيام في الدار الجديدة",
+    story: ["الكراتن في كل بلاصة.", "الدار مازالت فارغة.", "والدخلة هي أول بلاصة تتعاودو فيها كل يوم."],
+    revealTitle: "أول قطعة حطّها في الدخلة",
+    colorsLine: "3 ألوان تمشي مع دارك الجديدة",
+    mechLine: "11.7 سم: تدخل حتى في الكولوارات الضيقة",
   },
   "3ers": {
     title: "ليستة الجهاز ناقصة حاجة | خزانة صبابط رقيقة",

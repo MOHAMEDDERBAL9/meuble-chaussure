@@ -35,6 +35,23 @@ Put the file in `video/` or `img/` with the slot name, then rebuild:
 
 Videos: 540×960, H.264, muted, 2–4 MB. URLs get `?v=<hash>` automatically, so a replaced file is never served from the old cache.
 
+## v2 pages (LP-A `/m/`, LP-C `/p/`, LP-B `/l/dar/`)
+
+Copy lives in `config.mjs` (`LP_A`, `LP_C`, `CONCEPTS.dar`). Extra styles: `css/4-v2.css` (only these 3 pages).
+The build prints the creatives still missing. Slots:
+
+| File | Where |
+|---|---|
+| `video/p-hero.mp4` | LP-C top «فوضى الدخلة» (drawers open before 0:05) |
+| `img/p-drawer.webp` | LP-C mechanism close-up (otherwise a drawing) |
+| `img/p-before.webp` + `img/p-after.webp` | LP-C before/after, same entrance (block hidden until both exist) |
+| `video/m-hero.mp4` | LP-A top «LP CREA» (tape + door) |
+| `video/m-solid.mp4` (+ `img/m-solid.webp`) | LP-A `?a=solid` top: real test, uncut. Orders tagged `lp = A-solid` |
+| `img/l-dar.webp` | LP-B dar top: couple in an empty house, no product (otherwise a drawing) |
+| `img/l-dar-1.webp`, `img/l-dar-2.webp` | LP-B dar product in a clean entrance |
+
+`REVIEWS` = real written comments for LP-A. No real comment and no C5 clip → the proof block is hidden (no «+500»).
+
 ## Hidden until the data exists
 
 - `PAIRS` → LP-C family count, pairs column, FAQ «كم من زوج تدي؟», pairs in the LP-D form

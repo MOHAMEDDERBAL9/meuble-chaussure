@@ -1,0 +1,66 @@
+/* ==========================================================================
+   v2 pages only (LP-A /m/, LP-C /p/, LP-B /l/dar/) — added after 1/2/3,
+   same tokens (ink, sand, tape, line). The other pages do not load this file.
+   ========================================================================== */
+
+/* hero: "from 10 900 DA · cash on delivery" right under the video */
+.from-line{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:14px;font-size:18px;font-weight:600}
+.from-line span+span{position:relative;font-weight:500;color:#3a362f}
+.from-line span+span::before{content:"·";position:absolute;right:-10px;color:var(--muted)}
+
+/* one key sentence (mechanism, measure, colours) */
+.key{margin-top:14px;font-size:20px;line-height:1.45;font-weight:600}
+.key--tape{padding:14px 16px;border-radius:12px;background:var(--tape);color:var(--ink);text-align:center}
+
+/* LP-C problem in 3 lines */
+.pain{display:grid;gap:10px;margin-top:14px}
+.pain li{position:relative;padding:12px 44px 12px 14px;border-radius:12px;background:var(--sand);font-size:18px;font-weight:500}
+.pain li::before{content:"✕";position:absolute;right:14px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px}
+
+/* LP-C mechanism drawing (until the close-up photo exists) */
+.mech-draw{margin-top:14px;padding:12px;border-radius:12px;background:#fff}
+.mech-draw svg{display:block;width:100%;max-width:140px;height:auto;margin:0 auto}
+
+/* LP-C before / after */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.ba figure{position:relative;margin:0;border-radius:12px;overflow:hidden;aspect-ratio:3/4;background:#d9d2c6}
+.ba img{width:100%;height:100%;object-fit:cover}
+.ba figcaption{position:absolute;top:8px;right:8px;padding:3px 10px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;font-weight:500}
+.ba figure:last-child figcaption{background:var(--tape);color:var(--ink)}
+
+/* LP-A big depth number */
+.depth-big{display:flex;align-items:baseline;gap:8px;margin-top:12px}
+.depth-big b{font-size:56px;line-height:1;font-weight:700}
+.depth-big span{font-size:20px;font-weight:500}
+
+/* how it works: 3rd step stays open */
+.s-still .mv{transform:rotate(30deg)}
+
+/* LP-A real comments */
+.reviews{display:grid;gap:10px;margin-top:14px}
+.reviews li{padding:14px 16px;border:2px solid var(--line);border-radius:12px;background:#fff}
+.reviews p{font-size:17px;line-height:1.5}
+.reviews span{display:block;margin-top:6px;font-size:14px;color:var(--muted)}
+
+/* LP-B story lines + product reveal */
+.lines{display:grid;gap:8px;margin-top:14px;counter-reset:ln}
+.lines li{position:relative;padding-right:38px;font-size:19px;line-height:1.5;font-weight:500}
+.lines li::before{counter-increment:ln;content:counter(ln);position:absolute;right:0;top:2px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--sand);font-size:14px;font-weight:600}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.duo .media{aspect-ratio:4/5;border-radius:12px}
+.media--draw{display:grid;place-items:center;background:var(--sand)}
+.media--draw svg{width:70%;height:auto}
+
+/* delivery & payment */
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.pay li{padding:12px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:15px;line-height:1.4;color:var(--muted)}
+.pay b{display:block;margin-bottom:2px;font-size:17px;font-weight:600;color:var(--ink)}
+.dtable{margin-top:12px;border:2px solid var(--line);border-radius:12px;background:#fff}
+.dtable summary{padding:14px 16px;font-weight:600;cursor:pointer}
+.dtable .grid-t{margin-top:0}
+.dtable .grid-t th,.dtable .grid-t td{padding:8px 10px}
+.dtable .grid-t td:last-child{text-align:center}
+.dtable .note{padding:0 16px 12px}
+
+/* LP-B dar: no sticky order bar before the product is shown */
+.bar-wait .bar{transform:translateY(105%);visibility:hidden}
