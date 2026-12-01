@@ -328,6 +328,15 @@ body{background:#f5f3f1;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothi
 .dtable .grid-t td:last-child{text-align:center}
 .dtable .note{padding:0 16px 12px}
 .bar-wait .bar{transform:translateY(105%);visibility:hidden}
+.grid-t tr.pick{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.grid-t tr.pick:active th,.grid-t tr.pick:active td{background:var(--sand)}
+.grid-t tr.pick a{color:inherit;text-decoration:none}
+.grid-t .go{display:inline-block;margin-right:8px;color:var(--muted);font-weight:600}
+.swatches--pick{flex-wrap:wrap;gap:8px}
+.swatches--pick a{display:flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;border:2px solid var(--line);border-radius:999px;background:#fff;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.swatches--pick a:active{background:var(--sand)}
+.lookup-out [data-go]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lookup-out [data-go]:active{box-shadow:inset 0 0 0 2px var(--ink)}
 
 </style>
 </head>
@@ -443,16 +452,24 @@ body{background:#f5f3f1;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothi
   
   <table class="grid-t">
     <thead><tr><th scope="col">المقاس</th><th scope="col">السعر</th></tr></thead>
-    <tbody><tr><th scope="row">2 طوابق</th><td><span dir="ltr">10&nbsp;900</span></td></tr><tr><th scope="row">3 طوابق</th><td><span dir="ltr">14&nbsp;900</span></td></tr><tr><th scope="row">4 طوابق</th><td>من <span dir="ltr">17&nbsp;400</span></td></tr></tbody>
+    <tbody><tr class="pick" data-size="2" data-cta="row2" data-go><th scope="row"><a href="#order" data-size="2" data-cta="row2">2 طوابق</a></th><td><span dir="ltr">10&nbsp;900</span><span class="go" aria-hidden="true">‹</span></td></tr><tr class="pick" data-size="3" data-cta="row3" data-go><th scope="row"><a href="#order" data-size="3" data-cta="row3">3 طوابق</a></th><td><span dir="ltr">14&nbsp;900</span><span class="go" aria-hidden="true">‹</span></td></tr><tr class="pick" data-size="4" data-cta="row4" data-go><th scope="row"><a href="#order" data-size="4" data-cta="row4">4 طوابق</a></th><td>من <span dir="ltr">17&nbsp;400</span><span class="go" aria-hidden="true">‹</span></td></tr></tbody>
   </table>
   <p class="note">السعر بالدينار. 4 طوابق بالأبيض ولا البيج: <span dir="ltr">17&nbsp;900&nbsp;DA</span>.</p>
-  <ul class="swatches" aria-label="الألوان">
-    <li><span class="dot" style="background:#151515"></span>أسود</li>
-    <li><span class="dot" style="background:#ffffff"></span>أبيض</li>
-    <li><span class="dot" style="background:#e7d8c2"></span>بيج</li>
+  <ul class="swatches swatches--pick" aria-label="الألوان">
+    <li><a href="#order" data-color="noir" data-cta="color-noir"><span class="dot" style="background:#151515"></span>أسود</a></li>
+    <li><a href="#order" data-color="blanc" data-cta="color-blanc"><span class="dot" style="background:#ffffff"></span>أبيض</a></li>
+    <li><a href="#order" data-color="beige" data-cta="color-beige"><span class="dot" style="background:#e7d8c2"></span>بيج</a></li>
   </ul>
+  <p class="note">اضغط على المقاس ولا اللون، ويتحطّ في الفورم.</p>
 </section>
 
+<section class="sec wrap faq">
+  <h2>الأسئلة اللي تتعاود</h2>
+  <details><summary>واش يدخل ورا الباب؟</summary><p>إيه، عمقها <span dir="ltr">11.7</span> سم برك، باش تدخل ورا الباب ولا في كولوار ضيق.</p></details>
+  <details><summary>صعيب التركيب؟</summary><p>لا، التركيب ساهل ويدّي دقائق برك.</p></details>
+  <details><summary>شحال التوصيل؟</summary><p>على حساب الولاية، ولمكتب التوصيل أرخص من الدار. كي تختار ولايتك في الفورم، يبانلك السعر بالضبط ويتزاد للمجموع.</p></details>
+  <details><summary>كيفاش نخلّص؟</summary><p>عند الاستلام. ما تخلّص والو حتى توصلك الطلبية.</p></details>
+</section>
 <section class="sec wrap">
   <h2>التوصيل والدفع</h2>
   <ul class="pay">
@@ -462,7 +479,7 @@ body{background:#f5f3f1;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothi
   <div class="lookup js-lookup">
     <label class="label" for="lkv">شحال التوصيل لولايتك؟</label>
     <select class="input" id="lkv"><option value="">اختار ولايتك</option></select>
-    <div class="lookup-out" hidden><div>للدار<b class="js-home" dir="ltr"></b></div><div>لمكتب التوصيل<b class="js-desk" dir="ltr"></b></div></div>
+    <div class="lookup-out" hidden><div data-delivery="home" data-cta="lk-home" data-go>للدار<b class="js-home" dir="ltr"></b></div><div data-delivery="desk" data-cta="lk-desk" data-go>لمكتب التوصيل<b class="js-desk" dir="ltr"></b></div></div>
   </div>
   <details class="dtable">
     <summary>جدول ثمن التوصيل لكل الولايات</summary>
@@ -544,13 +561,6 @@ body{background:#f5f3f1;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothi
     <p>رقم الطلب:<br><span class="id" dir="ltr" id="orderId"></span></p>
     <p>نعيطولك في 24 ساعة باش نأكدو الطلبية والعنوان. خلّي التيليفون مشعول.</p>
   </div>
-</section>
-<section class="sec wrap faq">
-  <h2>الأسئلة اللي تتعاود</h2>
-  <details><summary>واش يدخل ورا الباب؟</summary><p>إيه، عمقها <span dir="ltr">11.7</span> سم برك، باش تدخل ورا الباب ولا في كولوار ضيق.</p></details>
-  <details><summary>صعيب التركيب؟</summary><p>لا، التركيب ساهل ويدّي دقائق برك.</p></details>
-  <details><summary>شحال التوصيل؟</summary><p>على حساب الولاية، ولمكتب التوصيل أرخص من الدار. كي تختار ولايتك في الفورم، يبانلك السعر بالضبط ويتزاد للمجموع.</p></details>
-  <details><summary>كيفاش نخلّص؟</summary><p>عند الاستلام. ما تخلّص والو حتى توصلك الطلبية.</p></details>
 </section>
 <p class="foot">الدفع عند الاستلام — التوصيل لـ 58 ولاية</p>
 </main>
@@ -750,17 +760,19 @@ if (window.__LPV) CONFIG.LP += window.__LPV; // page variant, e.g. ?a=solid → 
     try { w.clarity && w.clarity("event", "form_start"); } catch (e) {}
   }
 
-  // price tags / buttons: jump to the form, preselect the size, track the click
+  // price tags / buttons / tappable rows: jump to the form, preselect size / colour / delivery, track the click
   var bar = $("bar");
+  function preset(name, value) { var r = value && form.querySelector('input[name="' + name + '"][value="' + value + '"]'); if (r) { r.checked = true; refresh(); } }
   d.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("[data-cta]");
     if (!a) return;
-    var size = a.getAttribute("data-size");
-    if (size) { var r = form.querySelector('input[name="size"][value="' + size + '"]'); if (r) { r.checked = true; refresh(); } }
+    preset("size", a.getAttribute("data-size"));
+    preset("color", a.getAttribute("data-color"));
+    preset("delivery", a.getAttribute("data-delivery"));
     var pos = C.LP + "_" + a.getAttribute("data-cta");
     try { if (w.__fbReady) w.fbq("trackCustom", "CTA_Click", { cta_position: pos }); else { var u = "https://www.facebook.com/tr?id=" + C.PIXEL_ID + "&ev=CTA_Click&cd[cta_position]=" + encodeURIComponent(pos) + "&noscript=1"; if (!(navigator.sendBeacon && navigator.sendBeacon(u))) new Image().src = u; } } catch (x) {}
     try { w.gtag && w.gtag("event", "cta_click", { cta_position: pos }); } catch (x) {}
-    if (a.getAttribute("href") === "#order" && !form.hidden) { e.preventDefault(); $("order").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }
+    if ((a.getAttribute("href") === "#order" || a.hasAttribute("data-go")) && !form.hidden) { e.preventDefault(); $("order").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }
   });
   // sticky bar: visible when the top "اطلب" button is off screen, hidden over the form
   var heroCta = d.querySelector('[data-cta="hero"]');

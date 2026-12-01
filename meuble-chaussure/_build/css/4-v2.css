@@ -64,3 +64,13 @@
 
 /* LP-B dar: no sticky order bar before the product is shown */
 .bar-wait .bar{transform:translateY(105%);visibility:hidden}
+/* LP-A: tappable size rows, colours and delivery prices (they were the top dead clicks in Clarity) */
+.grid-t tr.pick{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.grid-t tr.pick:active th,.grid-t tr.pick:active td{background:var(--sand)}
+.grid-t tr.pick a{color:inherit;text-decoration:none}
+.grid-t .go{display:inline-block;margin-right:8px;color:var(--muted);font-weight:600}
+.swatches--pick{flex-wrap:wrap;gap:8px}
+.swatches--pick a{display:flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;border:2px solid var(--line);border-radius:999px;background:#fff;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.swatches--pick a:active{background:var(--sand)}
+.lookup-out [data-go]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lookup-out [data-go]:active{box-shadow:inset 0 0 0 2px var(--ink)}

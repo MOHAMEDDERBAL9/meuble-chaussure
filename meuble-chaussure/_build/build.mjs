@@ -228,7 +228,8 @@ function story(slug) {
 }
 
 /* ---------- content blocks ---------- */
-function sizes({ title = "المقاسات والأسعار", txt = "اختار المقاس على حساب عدد الصبابط عندك، واللون اللي يمشي مع الدار.", dims = true, colorsLine = "" } = {}) {
+//   pick: true → each row / colour is tappable: preselects it in the form and jumps there (LP-A, dead clicks fix)
+function sizes({ title = "المقاسات والأسعار", txt = "اختار المقاس على حساب عدد الصبابط عندك، واللون اللي يمشي مع الدار.", dims = true, colorsLine = "", pick = false } = {}) {
   if (!dims && !pairsKnown) MISSING.push(`${"PAIRS (config.mjs)".padEnd(22)} pairs per size in the size table + form (hidden until filled)`);
   const cols = [["المقاس"]];
   if (dims && hKnown) cols.push(["الطول"]);
@@ -237,13 +238,13 @@ function sizes({ title = "المقاسات والأسعار", txt = "اختار 
   if (pairsKnown) cols.push(["الأزواج"]);
   cols.push(["السعر"]);
   const rows = SIZES.map((s) => {
-    const c = [`<th scope="row">${K.SIZE_NAME[s]}</th>`];
+    const c = [`<th scope="row">${pick ? `<a href="#order" data-size="${s}" data-cta="row${s}">${K.SIZE_NAME[s]}</a>` : K.SIZE_NAME[s]}</th>`];
     if (dims && hKnown) c.push(`<td dir="ltr">${K.DIMS[s].h}</td>`);
     if (dims && wKnown) c.push(`<td dir="ltr">${K.DIMS[s].w}</td>`);
     if (dims) c.push(`<td dir="ltr">${K.DEPTH_CM}</td>`);
     if (pairsKnown) c.push(`<td dir="ltr">${K.PAIRS[s]}</td>`);
-    c.push(`<td>${priceCell(s)}</td>`);
-    return `<tr>${c.join("")}</tr>`;
+    c.push(`<td>${priceCell(s)}${pick ? '<span class="go" aria-hidden="true">‹</span>' : ""}</td>`);
+    return pick ? `<tr class="pick" data-size="${s}" data-cta="row${s}" data-go>${c.join("")}</tr>` : `<tr>${c.join("")}</tr>`;
   });
   const img = pic(K.SLOTS.sizes_img);
   return `<section class="sec wrap" id="sizes">
@@ -255,9 +256,11 @@ function sizes({ title = "المقاسات والأسعار", txt = "اختار 
     <tbody>${rows.join("")}</tbody>
   </table>
   <p class="note">${dims ? "القياسات بالسنتيم، والسعر بالدينار." : "السعر بالدينار."}${fourDiffers ? ` 4 طوابق بالأبيض ولا البيج: ${da(K.PRICE["4"].blanc)}.` : ""}</p>${colorsLine ? `\n  <p class="txt" style="margin-top:14px">${colorsLine}</p>` : ""}
-  <ul class="swatches" aria-label="الألوان">
-    ${COLORS.map((c) => `<li><span class="dot" style="background:${K.COLOR_HEX[c]}"></span>${K.COLOR_NAME[c]}</li>`).join("\n    ")}
-  </ul>
+  <ul class="swatches${pick ? " swatches--pick" : ""}" aria-label="الألوان">
+    ${COLORS.map((c) => pick
+      ? `<li><a href="#order" data-color="${c}" data-cta="color-${c}"><span class="dot" style="background:${K.COLOR_HEX[c]}"></span>${K.COLOR_NAME[c]}</a></li>`
+      : `<li><span class="dot" style="background:${K.COLOR_HEX[c]}"></span>${K.COLOR_NAME[c]}</li>`).join("\n    ")}
+  </ul>${pick ? '\n  <p class="note">اضغط على المقاس ولا اللون، ويتحطّ في الفورم.</p>' : ""}
 </section>`;
 }
 
@@ -309,12 +312,14 @@ function count() {
 }
 
 let lookupN = 0;
-function lookup(label = "شحال التوصيل لولايتك؟", fixedId = "") {
+//   pick: true → «للدار» / «لمكتب التوصيل» are tappable: preselect the delivery type in the form and jump there
+function lookup(label = "شحال التوصيل لولايتك؟", fixedId = "", pick = false) {
   const id = fixedId || "lk" + ++lookupN;
+  const go = (type) => (pick ? ` data-delivery="${type}" data-cta="lk-${type}" data-go` : "");
   return `<div class="lookup js-lookup">
     <label class="label" for="${id}">${label}</label>
     <select class="input" id="${id}"><option value="">اختار ولايتك</option></select>
-    <div class="lookup-out" hidden><div>للدار<b class="js-home" dir="ltr"></b></div><div>لمكتب التوصيل<b class="js-desk" dir="ltr"></b></div></div>
+    <div class="lookup-out" hidden><div${go("home")}>للدار<b class="js-home" dir="ltr"></b></div><div${go("desk")}>لمكتب التوصيل<b class="js-desk" dir="ltr"></b></div></div>
   </div>`;
 }
 function delivery({ gift = false } = {}) {
@@ -436,7 +441,7 @@ function form({ h2 = "اطلب دروك، وخلّص كي توصلك", txt = "ع
 const WILAYA_NAMES = ["أدرار","الشلف","الأغواط","أم البواقي","باتنة","بجاية","بسكرة","بشار","البليدة","البويرة","تمنراست","تبسة","تلمسان","تيارت","تيزي وزو","الجزائر","الجلفة","جيجل","سطيف","سعيدة","سكيكدة","سيدي بلعباس","عنابة","قالمة","قسنطينة","المدية","مستغانم","المسيلة","معسكر","ورقلة","وهران","البيض","إليزي","برج بوعريريج","بومرداس","الطارف","تندوف","تيسمسيلت","الوادي","خنشلة","سوق أهراس","تيبازة","ميلة","عين الدفلى","النعامة","عين تموشنت","غرداية","غليزان","تيميمون","برج باجي مختار","أولاد جلال","بني عباس","عين صالح","عين قزام","تقرت","جانت","المغير","المنيعة"];
 
 // delivery + payment: COD, lookup for one wilaya, and the full price table folded underneath
-function deliveryV2() {
+function deliveryV2({ pick = false } = {}) {
   const rows = WILAYA_NAMES.map((n, i) => {
     const r = K.DELIVERY[String(i + 1)] || ["", ""];
     return `<tr><th scope="row">${String(i + 1).padStart(2, "0")} ${n}</th><td dir="ltr">${num(r[0])}</td><td dir="ltr">${num(r[1])}</td></tr>`;
@@ -447,7 +452,7 @@ function deliveryV2() {
     <li><b>الدفع عند الاستلام</b>ما تخلّص والو حتى توصلك.</li>
     <li><b dir="rtl">${K.DELIVERY_TIME}</b>للدار ولا لمكتب التوصيل، لـ ${K.WILAYAS_COUNT} ولاية.</li>
   </ul>
-  ${lookup("شحال التوصيل لولايتك؟", "lkv")}
+  ${lookup("شحال التوصيل لولايتك؟", "lkv", pick)}
   <details class="dtable">
     <summary>جدول ثمن التوصيل لكل الولايات</summary>
     <table class="grid-t">
@@ -558,10 +563,14 @@ function pageA() {
 ${dimsV2()}
 ${howItWorks(L.steps, "كيفاش تخدم؟ 3 خطوات", ["s-press", "s-open", "s-still"])}
 ${strength()}
-${sizes({ title: "المقاسات والألوان", txt: "اختار المقاس على حساب عدد الصبابط عندك، واللون اللي يمشي مع الدار.", dims: false })}
+${sizes({ title: "المقاسات والألوان", txt: "اختار المقاس على حساب عدد الصبابط عندك، واللون اللي يمشي مع الدار.", dims: false, pick: true })}
 ${reviewsV2(L.reviewsTitle)}
-${commonV2()}
+${faqV2()}
+${deliveryV2({ pick: true })}
+${form()}
 `;
+  // Dec 2026 (Clarity): questions moved BEFORE delivery + form (at the bottom only 24 % of visitors reached them);
+  //   size rows, colours and delivery prices made tappable (they were the top dead clicks)
   return head(p) + body + tail(p);
 }
 

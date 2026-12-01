@@ -328,6 +328,15 @@ body{background:#f5f3f1;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothi
 .dtable .grid-t td:last-child{text-align:center}
 .dtable .note{padding:0 16px 12px}
 .bar-wait .bar{transform:translateY(105%);visibility:hidden}
+.grid-t tr.pick{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.grid-t tr.pick:active th,.grid-t tr.pick:active td{background:var(--sand)}
+.grid-t tr.pick a{color:inherit;text-decoration:none}
+.grid-t .go{display:inline-block;margin-right:8px;color:var(--muted);font-weight:600}
+.swatches--pick{flex-wrap:wrap;gap:8px}
+.swatches--pick a{display:flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;border:2px solid var(--line);border-radius:999px;background:#fff;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.swatches--pick a:active{background:var(--sand)}
+.lookup-out [data-go]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lookup-out [data-go]:active{box-shadow:inset 0 0 0 2px var(--ink)}
 
 </style>
 </head>
@@ -692,17 +701,19 @@ if (window.__LPV) CONFIG.LP += window.__LPV; // page variant, e.g. ?a=solid → 
     try { w.clarity && w.clarity("event", "form_start"); } catch (e) {}
   }
 
-  // price tags / buttons: jump to the form, preselect the size, track the click
+  // price tags / buttons / tappable rows: jump to the form, preselect size / colour / delivery, track the click
   var bar = $("bar");
+  function preset(name, value) { var r = value && form.querySelector('input[name="' + name + '"][value="' + value + '"]'); if (r) { r.checked = true; refresh(); } }
   d.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("[data-cta]");
     if (!a) return;
-    var size = a.getAttribute("data-size");
-    if (size) { var r = form.querySelector('input[name="size"][value="' + size + '"]'); if (r) { r.checked = true; refresh(); } }
+    preset("size", a.getAttribute("data-size"));
+    preset("color", a.getAttribute("data-color"));
+    preset("delivery", a.getAttribute("data-delivery"));
     var pos = C.LP + "_" + a.getAttribute("data-cta");
     try { if (w.__fbReady) w.fbq("trackCustom", "CTA_Click", { cta_position: pos }); else { var u = "https://www.facebook.com/tr?id=" + C.PIXEL_ID + "&ev=CTA_Click&cd[cta_position]=" + encodeURIComponent(pos) + "&noscript=1"; if (!(navigator.sendBeacon && navigator.sendBeacon(u))) new Image().src = u; } } catch (x) {}
     try { w.gtag && w.gtag("event", "cta_click", { cta_position: pos }); } catch (x) {}
-    if (a.getAttribute("href") === "#order" && !form.hidden) { e.preventDefault(); $("order").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }
+    if ((a.getAttribute("href") === "#order" || a.hasAttribute("data-go")) && !form.hidden) { e.preventDefault(); $("order").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }
   });
   // sticky bar: visible when the top "اطلب" button is off screen, hidden over the form
   var heroCta = d.querySelector('[data-cta="hero"]');
