@@ -286,7 +286,7 @@ function proofFallback() {
 }
 function customerCards(list) {
   return `<div class="vstrip">
-    ${list.map((c) => `<figure class="vcard">${media({ video: asset("/video/" + c.video), poster: c.poster ? asset("/img/" + c.poster) : asset("/img/after.webp"), alt: "زبون من " + c.wilaya, ratio: "clip", tap: true })}<p>من ${c.wilaya}</p></figure>`).join("\n    ")}
+    ${list.map((c) => `<figure class="vcard">${media({ video: asset("/video/" + c.video), poster: c.poster ? asset("/img/" + c.poster) : asset("/img/after.webp"), alt: c.wilaya ? "زبون من " + c.wilaya : "فيديو من عند زبون", ratio: "clip", tap: true })}<p>${c.wilaya ? "من " + c.wilaya : "فيديو من عند زبون"}</p></figure>`).join("\n    ")}
   </div>`;
 }
 function customers({ tag = null, title = "زبائن حقيقيين" } = {}) {
@@ -478,7 +478,7 @@ const commonV2 = () => `${deliveryV2()}\n${form()}\n${faqV2()}`;
 
 // real proof only: customer clips (C5) and real written comments. Nothing real → no block at all (no «+500»)
 function reviewsV2(title) {
-  const clips = K.CUSTOMERS.filter((c) => has("video/" + c.video));
+  const clips = K.CUSTOMERS.filter((c) => !c.only && has("video/" + c.video));
   const texts = (K.REVIEWS || []).filter((r) => r && String(r.text || "").trim());
   if (!clips.length && !texts.length) { MISSING.push(`${"REVIEWS / C5 clips".padEnd(22)} LP-A proof block (hidden until real comments or clips exist)`); return ""; }
   return `<section class="sec wrap">
@@ -636,7 +636,7 @@ function pageD() {
     title: "كمّل طلبيتك | خزانة الصبابط الرقيقة — الدفع عند الاستلام",
     desc: `خزانة الصبابط الرقيقة من ${minPrice} DA. الدفع عند الاستلام، توصيل في ${K.DELIVERY_TIME} لـ ${K.WILAYAS_COUNT} ولاية.`,
   };
-  const proofClips = K.CUSTOMERS.filter((c) => has("video/" + c.video)).slice(0, 3);
+  const proofClips = K.CUSTOMERS.filter((c) => !c.only && has("video/" + c.video)).slice(0, 3);
   const strengthV = vid(K.SLOTS.strength);
   const strip = proofClips.length || strengthV
     ? `<div class="vstrip">
@@ -735,6 +735,7 @@ function pageBv2(slug, c) {
 <section class="sec wrap">
   <p class="key key--tape">${c.mechLine}</p>
 </section>
+${customers({ tag: slug, title: "زبائن حقيقيين" })}
 ${form()}
 ${sizes({ dims: false })}
 ${deliveryV2()}
