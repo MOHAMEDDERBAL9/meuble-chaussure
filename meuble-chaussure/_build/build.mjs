@@ -624,6 +624,7 @@ ${strength({ band: false })}
 <div class="band">
 ${sizes({ dims: false })}
 </div>
+${reviewsV2("زبائن حقيقيين")}
 ${commonV2()}
 `;
   return head(p) + body + tail(p);
@@ -640,7 +641,7 @@ function pageD() {
   const strengthV = vid(K.SLOTS.strength);
   const strip = proofClips.length || strengthV
     ? `<div class="vstrip">
-    ${proofClips.map((c) => `<figure class="vcard">${media({ video: asset("/video/" + c.video), poster: c.poster ? asset("/img/" + c.poster) : asset("/img/after.webp"), alt: "زبون من " + c.wilaya, ratio: "clip", tap: true })}<p>من ${c.wilaya}</p></figure>`).join("\n    ")}
+    ${proofClips.map((c) => `<figure class="vcard">${media({ video: asset("/video/" + c.video), poster: c.poster ? asset("/img/" + c.poster) : asset("/img/after.webp"), alt: c.wilaya ? "زبون من " + c.wilaya : "فيديو من عند زبون", ratio: "clip", tap: true })}<p>${c.wilaya ? "من " + c.wilaya : "فيديو من عند زبون"}</p></figure>`).join("\n    ")}
     ${strengthV ? `<figure class="vcard">${media({ video: strengthV, poster: pic("c2.webp") || asset("/img/beige-4.webp"), alt: "تجربة الصلابة", ratio: "clip", tap: true })}<p>تجربة الصلابة</p></figure>` : ""}
   </div>`
     : proofFallback();

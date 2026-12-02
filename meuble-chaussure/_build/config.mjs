@@ -55,7 +55,7 @@ export const WHATSAPP = "";
 //   only: true → shown ONLY on the LP-B pages named in tags (not on LP-A / LP-D). wilaya "" → no wilaya shown.
 export const CUSTOMERS = [
   // { video: "c5-1.mp4", poster: "c5-1.webp", wilaya: "سطيف", tags: ["dar"] },
-  { video: "c5-1.mp4", poster: "c5-1.webp", wilaya: "", tags: ["dar"], only: true }, // Drive «FeedBack MB 1» (1.mp4), cropped to the customer footage
+  { video: "c5-1.mp4", poster: "c5-1.webp", wilaya: "", tags: ["dar"] }, // Drive «FeedBack MB 1» (1.mp4), cropped to the customer footage
 ];
 export const PROOF = { count: "+500", text: "جزائري جرّبوها وعجبتهم.", quote: "«روعة، ما يديش بلاصة كاع، وكاليتي فور»" };
 
