@@ -691,8 +691,10 @@ const EMPTY_HOUSE_SVG = `<svg class="dw" viewBox="0 0 240 300" role="img" aria-l
 // LP-B v2 (dar): identity page. First screen = the life moment, the product appears only in block 3.
 function pageBv2(slug, c) {
   lookupN++; // the old layout used one numbered lookup here: keep the ids of the other LP-B pages unchanged
+  const minDel = Math.min(...Object.values(K.DELIVERY).flat().filter((n) => n > 0));
   const p = {
     lp: "B-" + slug, v2: true, preload: pic(`l-${slug}.webp`) || "", bodyClass: "bar-wait",
+    barText: `اطلب الآن · من ${da(minPrice)}`,
     title: c.title,
     desc: `${c.h1} ${c.lead} الدفع عند الاستلام والتوصيل لـ ${K.WILAYAS_COUNT} ولاية.`,
   };
@@ -726,14 +728,46 @@ function pageBv2(slug, c) {
   </div>
   <div class="media media--wide media--notape"><img src="${asset("/img/colors-poster.webp")}" width="540" height="405" alt="الخزانة بالأسود والأبيض والبيج" loading="lazy"></div>
   <p class="key">${c.colorsLine}</p>
+  <p class="pline">من ${da(minPrice)} · التوصيل من ${da(minDel)} · الدفع عند الاستلام</p>
   ${btn("اطلب", "reveal")}
 </section>
 </div>
 <section class="sec wrap">
   <p class="key key--tape">${c.mechLine}</p>
 </section>
+${form()}
 ${sizes({ dims: false })}
-${commonV2()}
+${deliveryV2()}
+${faqV2()}
+<div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="الصورة">
+  <button class="zoom-x" type="button" aria-label="سكّر">×</button>
+  <img alt="">
+  <a class="btn" href="#order" data-cta="zoom">اطلب</a>
+</div>
+<style>
+.pline{margin-top:6px;font-size:16px;line-height:1.5;color:var(--ink)}
+#reveal .media img{cursor:zoom-in}
+.zoom{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;background:rgba(0,0,0,.88)}
+.zoom[hidden]{display:none}
+.zoom img{max-width:100%;max-height:72vh;border-radius:12px;object-fit:contain}
+.zoom .btn{width:100%;max-width:448px;margin-top:0}
+.zoom-x{position:absolute;top:10px;left:10px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#111;font-size:28px;line-height:1}
+</style>
+<script>
+/* tap a product photo → full screen, with an «اطلب» button (the photos were tapped for nothing before) */
+(function () {
+  var z = document.getElementById("zoom"), zi = z.querySelector("img"), r = document.getElementById("reveal");
+  function close() { z.hidden = true; document.body.style.overflow = ""; }
+  r.addEventListener("click", function (e) {
+    var img = e.target.closest && e.target.closest(".media img");
+    if (!img) return;
+    zi.src = img.currentSrc || img.src; zi.alt = img.alt; z.hidden = false; document.body.style.overflow = "hidden";
+    try { window.clarity && window.clarity("event", "img_zoom"); } catch (x) {}
+  });
+  z.addEventListener("click", function (e) { if (e.target === z || e.target.closest(".zoom-x") || e.target.closest("[data-cta]")) close(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !z.hidden) close(); });
+})();
+</script>
 <script>
 /* the sticky «اطلب» bar stays hidden until the product appears (block 3) */
 (function () {
