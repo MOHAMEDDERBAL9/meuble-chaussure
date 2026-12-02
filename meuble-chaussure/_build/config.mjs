@@ -19,6 +19,8 @@ export const PRICE = {
   "4": { noir: 17400, blanc: 17900, beige: 17900 },
 };
 export const SIZE_NAME = { "2": "2 طوابق", "3": "3 طوابق", "4": "4 طوابق" };
+// EDIT: size pre-selected in the order form (Dec 2026: "3", was "4"). Delivery stays «للدار».
+export const DEFAULT_SIZE = "3";
 export const COLOR_NAME = { noir: "أسود", blanc: "أبيض", beige: "بيج" };
 export const COLOR_HEX = { noir: "#151515", blanc: "#ffffff", beige: "#e7d8c2" };
 

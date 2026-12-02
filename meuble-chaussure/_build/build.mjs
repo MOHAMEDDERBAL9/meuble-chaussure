@@ -366,7 +366,7 @@ function form({ h2 = "اطلب دروك، وخلّص كي توصلك", txt = "ع
   const size = `<fieldset class="field">
       <legend class="label">المقاس</legend>
       <div class="opts opts--3">
-        ${SIZES.map((s) => `<label class="opt${s === "4" ? " is-on" : ""}"><input type="radio" name="size" value="${s}"${s === "4" ? " checked" : ""}><b>${K.SIZE_NAME[s]}</b><small class="js-price" data-size="${s}" dir="ltr"></small>${pairsSmall(s)}</label>`).join("\n        ")}
+        ${SIZES.map((s) => `<label class="opt${s === K.DEFAULT_SIZE ? " is-on" : ""}"><input type="radio" name="size" value="${s}"${s === K.DEFAULT_SIZE ? " checked" : ""}><b>${K.SIZE_NAME[s]}</b><small class="js-price" data-size="${s}" dir="ltr"></small>${pairsSmall(s)}</label>`).join("\n        ")}
       </div>
     </fieldset>`;
   const color = `<fieldset class="field">
@@ -418,9 +418,9 @@ function form({ h2 = "اطلب دروك، وخلّص كي توصلك", txt = "ع
     ${fields.join("\n    ")}
     <div class="hp" aria-hidden="true"><label>لا تعمّر هذي الخانة<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     <div class="total" aria-live="polite">
-      <div class="row"><span>المنتج</span><b dir="ltr" id="sumProduct">${num(K.PRICE["4"].noir)}&nbsp;DA</b></div>
+      <div class="row"><span>المنتج</span><b dir="ltr" id="sumProduct">${num(K.PRICE[K.DEFAULT_SIZE].noir)}&nbsp;DA</b></div>
       <div class="row"><span>التوصيل</span><b id="sumDelivery" class="muted">اختار الولاية</b></div>
-      <div class="row grand"><span>المجموع</span><strong dir="ltr" id="total">${num(K.PRICE["4"].noir)}&nbsp;DA</strong></div>
+      <div class="row grand"><span>المجموع</span><strong dir="ltr" id="total">${num(K.PRICE[K.DEFAULT_SIZE].noir)}&nbsp;DA</strong></div>
     </div>
     <button class="btn" type="submit" id="submitBtn">${submit}</button>
     <div class="formerr" id="formErr" role="alert"></div>
