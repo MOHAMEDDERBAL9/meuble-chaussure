@@ -269,7 +269,7 @@ body{background:#f5f3f1;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothi
       <a class="tag" href="#order" data-size="4" data-cta="tag4"><span>4 طوابق</span><strong dir="ltr">17&nbsp;400</strong><small>DA</small></a>
     </div>
     <a class="btn" href="#order" data-cta="hero">اطلب الآن</a>
-    <p class="under">الدفع عند الاستلام، وما تخلّص والو حتى توصلك.</p>
+    <p class="under">الدفع عند الاستلام، والتوصيل من <span dir="ltr">500&nbsp;DA</span>. ما تخلّص والو حتى توصلك.</p>
   </div>
 </section>
 
@@ -303,43 +303,13 @@ body{background:#f5f3f1;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothi
 </section>
 </div>
 
-<!-- ===== SIZES & COLOURS ===== -->
-<section class="sec wrap">
-  <h2>3 مقاسات و3 ألوان</h2>
-  <p class="txt">اختار المقاس على حساب عدد الصبابط عندك، واللون اللي يمشي مع الدار.</p>
-  <div class="media media--hero" data-video="video/colors.mp4">
-    <img src="img/colors-poster.webp" width="540" height="675" alt="الخزانة بالأبيض والبيج والأسود، بـ 2 و3 و4 طوابق" loading="lazy">
-    <video muted playsinline loop preload="none" aria-label="فيديو الألوان والمقاسات"></video>
-  </div>
-  <table class="sizes">
-    <tr><th scope="row">2 طوابق</th><td dir="ltr">10&nbsp;900&nbsp;DA</td></tr>
-    <tr><th scope="row">3 طوابق</th><td dir="ltr">14&nbsp;900&nbsp;DA</td></tr>
-    <tr><th scope="row">4 طوابق، أسود</th><td dir="ltr">17&nbsp;400&nbsp;DA</td></tr>
-    <tr><th scope="row">4 طوابق، أبيض ولا بيج</th><td dir="ltr">17&nbsp;900&nbsp;DA</td></tr>
-  </table>
-  <ul class="swatches" aria-label="الألوان">
-    <li><span class="dot" style="background:#151515"></span>أسود</li>
-    <li><span class="dot" style="background:#ffffff"></span>أبيض</li>
-    <li><span class="dot" style="background:#e7d8c2"></span>بيج</li>
-  </ul>
-  <!-- Dimensions table: filled by the script from DIMS when the sizes are known -->
-  <div id="dimsBox" hidden>
-    <h3 class="label" style="margin-top:20px">القياسات</h3>
-    <table class="sizes" id="dimsTable"></table>
-  </div>
-</section>
-
 <!-- ===== PROOF ===== -->
 <div class="band">
 <section class="sec wrap">
   <h2>كيما في التصويرة</h2>
   <div class="proof"><strong dir="ltr">+500</strong><span>جزائري جرّبوها وعجبتهم.</span></div>
   <blockquote class="quote">«روعة، ما يديش بلاصة كاع، وكاليتي فور»</blockquote>
-</section>
-
-<section class="sec wrap">
-  <h2>توصيل سريع وتركيب ساهل</h2>
-  <p class="txt">توصلك في 24 حتى 48 ساعة، للدار ولا لمكتب التوصيل. والتركيب دقائق برك.</p>
+  <figure class="vclip"><video src="video/c5-1.mp4" poster="img/c5-1.webp" width="540" height="960" controls playsinline preload="none" aria-label="فيديو من عند زبون"></video><figcaption>فيديو من عند زبون</figcaption></figure>
 </section>
 </div>
 
@@ -353,8 +323,8 @@ body{background:#f5f3f1;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothi
       <legend class="label">المقاس</legend>
       <div class="opts opts--3">
         <label class="opt"><input type="radio" name="size" value="2"><b>2 طوابق</b><small class="js-price" data-size="2" dir="ltr"></small></label>
-        <label class="opt"><input type="radio" name="size" value="3"><b>3 طوابق</b><small class="js-price" data-size="3" dir="ltr"></small></label>
-        <label class="opt is-on"><input type="radio" name="size" value="4" checked><b>4 طوابق</b><small class="js-price" data-size="4" dir="ltr"></small></label>
+        <label class="opt is-on"><input type="radio" name="size" value="3" checked><b>3 طوابق</b><small class="js-price" data-size="3" dir="ltr"></small></label>
+        <label class="opt"><input type="radio" name="size" value="4"><b>4 طوابق</b><small class="js-price" data-size="4" dir="ltr"></small></label>
       </div>
     </fieldset>
 
@@ -407,9 +377,9 @@ body{background:#f5f3f1;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothi
     <div class="hp" aria-hidden="true"><label>لا تعمّر هذي الخانة<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 
     <div class="total" aria-live="polite">
-      <div class="row"><span>المنتج</span><b dir="ltr" id="sumProduct">17&nbsp;400&nbsp;DA</b></div>
+      <div class="row"><span>المنتج</span><b dir="ltr" id="sumProduct">14&nbsp;900&nbsp;DA</b></div>
       <div class="row"><span>التوصيل</span><b id="sumDelivery" class="muted">اختار الولاية</b></div>
-      <div class="row grand"><span>المجموع</span><strong dir="ltr" id="total">17&nbsp;400&nbsp;DA</strong></div>
+      <div class="row grand"><span>المجموع</span><strong dir="ltr" id="total">14&nbsp;900&nbsp;DA</strong></div>
     </div>
     <button class="btn" type="submit" id="submitBtn">أكّد الطلبية</button>
     <div class="formerr" id="formErr" role="alert"></div>
@@ -423,6 +393,39 @@ body{background:#f5f3f1;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothi
     <p>نعيطولك في 24 ساعة باش نأكدو الطلبية والعنوان. خلّي التيليفون مشعول.</p>
   </div>
 </section>
+
+<!-- ===== SIZES & COLOURS ===== -->
+<section class="sec wrap">
+  <h2>3 مقاسات و3 ألوان</h2>
+  <p class="txt">اختار المقاس على حساب عدد الصبابط عندك، واللون اللي يمشي مع الدار.</p>
+  <div class="media media--hero" data-video="video/colors.mp4">
+    <img src="img/colors-poster.webp" width="540" height="675" alt="الخزانة بالأبيض والبيج والأسود، بـ 2 و3 و4 طوابق" loading="lazy">
+    <video muted playsinline loop preload="none" aria-label="فيديو الألوان والمقاسات"></video>
+  </div>
+  <table class="sizes">
+    <tr><th scope="row">2 طوابق</th><td dir="ltr">10&nbsp;900&nbsp;DA</td></tr>
+    <tr><th scope="row">3 طوابق</th><td dir="ltr">14&nbsp;900&nbsp;DA</td></tr>
+    <tr><th scope="row">4 طوابق، أسود</th><td dir="ltr">17&nbsp;400&nbsp;DA</td></tr>
+    <tr><th scope="row">4 طوابق، أبيض ولا بيج</th><td dir="ltr">17&nbsp;900&nbsp;DA</td></tr>
+  </table>
+  <ul class="swatches" aria-label="الألوان">
+    <li><span class="dot" style="background:#151515"></span>أسود</li>
+    <li><span class="dot" style="background:#ffffff"></span>أبيض</li>
+    <li><span class="dot" style="background:#e7d8c2"></span>بيج</li>
+  </ul>
+  <!-- Dimensions table: filled by the script from DIMS when the sizes are known -->
+  <div id="dimsBox" hidden>
+    <h3 class="label" style="margin-top:20px">القياسات</h3>
+    <table class="sizes" id="dimsTable"></table>
+  </div>
+</section>
+
+<div class="band">
+<section class="sec wrap">
+  <h2>توصيل سريع وتركيب ساهل</h2>
+  <p class="txt">توصلك في 24 حتى 48 ساعة، للدار ولا لمكتب التوصيل. والتركيب دقائق برك.</p>
+</section>
+</div>
 
 <!-- ===== FAQ ===== -->
 <section class="sec wrap faq">
@@ -445,7 +448,7 @@ body{background:#f5f3f1;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothi
 <p class="foot">الدفع عند الاستلام — التوصيل لـ 58 ولاية</p>
 </main>
 
-<div class="bar" id="bar"><a class="btn" href="#order" data-cta="sticky">اطلب الآن</a></div>
+<div class="bar" id="bar"><a class="btn" href="#order" data-cta="sticky">اطلب الآن · من <span dir="ltr">10&nbsp;900&nbsp;DA</span></a></div>
 
 <script>
 /* ================= CONFIG ================= */
@@ -676,6 +679,38 @@ var CONFIG = {
   });
 
   refresh();
+})();
+</script>
+<div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="الصورة">
+  <button class="zoom-x" type="button" aria-label="سكّر">×</button>
+  <img alt="">
+  <a class="btn" href="#order" data-cta="zoom">اطلب</a>
+</div>
+<style>
+.vclip{margin:16px 0 0;width:62%}
+.vclip video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:12px;background:#000;object-fit:cover}
+.vclip figcaption{margin-top:6px;font-size:15px;font-weight:500}
+.media:not([data-video]) img{cursor:zoom-in}
+.zoom{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;background:rgba(0,0,0,.88)}
+.zoom[hidden]{display:none}
+.zoom img{max-width:100%;max-height:72vh;border-radius:12px;object-fit:contain}
+.zoom .btn{width:100%;max-width:448px;margin-top:0}
+.zoom-x{position:absolute;top:10px;left:10px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#111;font-size:28px;line-height:1}
+</style>
+<script>
+(function () {
+  var z = document.getElementById("zoom"), zi = z.querySelector("img");
+  function close() { z.hidden = true; document.body.style.overflow = ""; }
+  document.addEventListener("click", function (e) {
+    var img = e.target.closest && e.target.closest(".media:not([data-video]) img");
+    if (!img) return;
+    zi.src = img.currentSrc || img.src; zi.alt = img.alt; z.hidden = false; document.body.style.overflow = "hidden";
+    try { window.clarity && window.clarity("event", "img_zoom"); } catch (x) {}
+  });
+  z.addEventListener("click", function (e) { if (e.target === z || e.target.closest(".zoom-x") || e.target.closest("[data-cta]")) close(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !z.hidden) close(); });
+  var v = document.querySelector(".vclip video");
+  if (v) v.addEventListener("play", function () { try { window.clarity && window.clarity("event", "clip_play"); } catch (x) {} }, { once: true });
 })();
 </script>
 </body>
